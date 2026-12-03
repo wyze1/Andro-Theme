@@ -39,3 +39,7 @@ There are two ways to change colors. Both rebuild every APK in a few minutes.
 - `tools/extra_apps.json` adds apps that are not in Lawnicons, such as GIF Wallpaper.
 
 Generate locally: `python3 tools/generate.py`. Preview in a browser: `python3 tools/generate.py --preview preview.html`. Then build with `./gradlew assembleRelease`, which needs the Android SDK. GitHub Actions does all of this on every push.
+
+## Credits
+- Created by **[Shadow Stacker (wyze1)](https://github.com/wyze1)**, built together with Claude.
+- App list: [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) (Apache 2.0). Symbols: [Material Symbols](https://fonts.google.com/icons) by Google (Apache 2.0).
