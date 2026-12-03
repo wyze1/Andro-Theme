@@ -1,0 +1,14 @@
+{
+  "_help": "Edit colors here and push: GitHub Actions rebuilds every style. Colors are #RRGGBB. 'palette' colors are handed out per app; styles with 'useFixedColors': true use 'background'/'glyph' for every icon instead.",
+
+  "palette": ["#E53935", "#FB8C00", "#FDD835", "#43A047", "#00ACC1", "#1E88E5", "#5E35B1", "#D81B60", "#6D4C41", "#00897B"],
+
+  "styles": {
+    "classic":  { "label": "Classic",  "kind": "solid",    "glyph": "#FFFFFF" },
+    "neon":     { "label": "Neon",     "kind": "neon",     "background": "#07070D" },
+    "pastel":   { "label": "Pastel",   "kind": "pastel",   "mix": 0.75 },
+    "line":     { "label": "Line",     "kind": "line" },
+    "mono":     { "label": "Mono",     "kind": "solid",    "useFixedColors": true, "background": "#1C1C1E", "glyph": "#FFFFFF" },
+    "gradient": { "label": "Gradient", "kind": "gradient", "from": "#FF5F6D", "to": "#6A3093", "glyph": "#FFFFFF" }
+  }
+}
