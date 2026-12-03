@@ -1,0 +1,11 @@
+[
+  {"drawable": "gif_wallpaper", "name": "GIF Wallpaper", "glyph": "gif_box",
+   "components": ["ComponentInfo{com.gifwall/com.gifwall.MainActivity}"]},
+  {"drawable": "andro_theme", "name": "Andro-theme", "glyph": "palette",
+   "components": ["ComponentInfo{com.androtheme.classic/com.androtheme.MainActivity}",
+                  "ComponentInfo{com.androtheme.neon/com.androtheme.MainActivity}",
+                  "ComponentInfo{com.androtheme.pastel/com.androtheme.MainActivity}",
+                  "ComponentInfo{com.androtheme.line/com.androtheme.MainActivity}",
+                  "ComponentInfo{com.androtheme.mono/com.androtheme.MainActivity}",
+                  "ComponentInfo{com.androtheme.gradient/com.androtheme.MainActivity}"]}
+]

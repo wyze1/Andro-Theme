@@ -1,0 +1,94 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      palette:
+        description: "Palette for Classic/Neon/Pastel/Line, comma-separated (e.g. #FF0000,#00AAFF). Empty = config/styles.json"
+        required: false
+      mono_background:
+        description: "Mono: background color (#RRGGBB)"
+        required: false
+      mono_glyph:
+        description: "Mono: symbol color (#RRGGBB)"
+        required: false
+      gradient_from:
+        description: "Gradient: top-left color (#RRGGBB)"
+        required: false
+      gradient_to:
+        description: "Gradient: bottom-right color (#RRGGBB)"
+        required: false
+      gradient_glyph:
+        description: "Gradient: symbol color (#RRGGBB)"
+        required: false
+      classic_glyph:
+        description: "Classic: symbol color (#RRGGBB)"
+        required: false
+      neon_background:
+        description: "Neon: background color (#RRGGBB)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Generate icons
+        env:
+          PALETTE: ${{ inputs.palette }}
+          MONO_BG: ${{ inputs.mono_background }}
+          MONO_FG: ${{ inputs.mono_glyph }}
+          GRAD_FROM: ${{ inputs.gradient_from }}
+          GRAD_TO: ${{ inputs.gradient_to }}
+          GRAD_FG: ${{ inputs.gradient_glyph }}
+          CLASSIC_FG: ${{ inputs.classic_glyph }}
+          NEON_BG: ${{ inputs.neon_background }}
+        run: |
+          args=()
+          [ -n "$PALETTE" ]    && args+=(--palette "$PALETTE")
+          [ -n "$MONO_BG" ]    && args+=(--set "mono.background=$MONO_BG")
+          [ -n "$MONO_FG" ]    && args+=(--set "mono.glyph=$MONO_FG")
+          [ -n "$GRAD_FROM" ]  && args+=(--set "gradient.from=$GRAD_FROM")
+          [ -n "$GRAD_TO" ]    && args+=(--set "gradient.to=$GRAD_TO")
+          [ -n "$GRAD_FG" ]    && args+=(--set "gradient.glyph=$GRAD_FG")
+          [ -n "$CLASSIC_FG" ] && args+=(--set "classic.glyph=$CLASSIC_FG")
+          [ -n "$NEON_BG" ]    && args+=(--set "neon.background=$NEON_BG")
+          python3 tools/generate.py "${args[@]}"
+          python3 tools/generate.py "${args[@]}" --preview preview.html
+      - name: Build
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+      - name: Collect APKs
+        run: |
+          mkdir out
+          for apk in app/build/outputs/apk/*/release/*.apk; do
+            style=$(basename "$(dirname "$(dirname "$apk")")")
+            cp "$apk" "out/AndroTheme-${style^}.apk"
+          done
+          cp preview.html out/
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: out/*
+      - name: Publish to "latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Andro-theme (latest build)
+          body: |
+            One APK per style. Download the style(s) you want on your phone and open them to install.
+            Then in Lawnchair: Home settings → Icon pack → Andro-theme <Style>.
+            preview.html shows sample icons for every style.
+          make_latest: true
+          files: out/*
